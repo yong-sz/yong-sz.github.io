@@ -4,293 +4,321 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%239b302d' width='32' height='32' rx='7'/%3E%3Cpath stroke='%23ffedae' stroke-width='3' d='M16 5v22M9 12h14'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%238f2422' width='32' height='32' rx='7'/%3E%3Cpath stroke='%23fcf9f1' stroke-width='3' d='M16 5v22M9 12h14'/%3E%3C/svg%3E">
   <title>天音圣咏团 · 圣咏练唱</title>
-  <style>:root {
-  --paper: #fffefa;
-  --ink: #17231f;
-  --muted: #506057;
-  --green: #285640;
-  --line: #d5ddd5;
-  --preview: #eaf2fa;
-  --preview-ink: #304f73;
+  <style>:root{
+  --paper:#fcf9f1;
+  --vellum:#f4eddf;
+  --ink:#231e1a;
+  --muted:#685747;
+  --red:#8f2422;
+  --gold:#a68232;
+  --edge:#b7a78d;
+  --line:#d8cbb5;
+  --wash:#f2e7ce;
+  --serif:"Songti SC",STSong,"Noto Serif SC","Noto Serif CJK SC",SimSun,serif;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-button, input, select { font: inherit; color: inherit; }
-button, select { min-height: 48px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
-button { padding: 8px 14px; cursor: pointer; touch-action: manipulation; }
-button:disabled { opacity: .36; cursor: default; }
-button:hover:not(:disabled) { background: #e5eee6; }
-button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #4c8b6a; outline-offset: 2px; }
-select { padding: 8px 29px 8px 12px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%234c6154' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
-input[type=range] { width: 100%; min-width: 0; height: 36px; margin: 0; accent-color: var(--green); }
-input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--green); }
-[hidden] { display: none !important; }
-.app { height: 100vh; height: 100dvh; min-height: 360px; display: flex; flex-direction: column; padding: env(safe-area-inset-top) max(10px, env(safe-area-inset-right)) calc(78px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
-.toolbar { display: grid; grid-template-columns: auto minmax(145px, 1fr) auto auto; gap: 10px; align-items: center; flex-shrink: 0; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.transport { display: flex; gap: 6px; white-space: nowrap; }
-.primary { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 84px; background: var(--green); color: white; border-color: var(--green); }
-.primary:hover:not(:disabled) { background: #183e2a; }
-#play-icon { font-size: 13px; }
-#verse { min-width: 0; width: 100%; font-size: 17px; }
-.tabs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #edf0ea; }
-.tabs button { min-height: 42px; border: 0; padding: 7px 13px; white-space: nowrap; background: transparent; }
-.tabs button[aria-pressed=true] { background: var(--green); color: white; }
-#settings-open { padding: 8px 12px; }
-.sheet { flex: 1; min-height: 0; padding: 8px 0 0; overflow: hidden; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-#score { flex-shrink: 0; width: 100%; }
-.score-row { width: 100%; }
-.score-row svg { display: block; width: 100%; height: auto; overflow: visible; }
-.chant-line { stroke: var(--ink); stroke-width: .96; }
-.staff-line { stroke: #727d74; stroke-width: .9; }
-.music { fill: var(--ink); fill-rule: nonzero; pointer-events: none; }
-.beam { fill: var(--ink); }
-.stem, .bar, .ledger, .slur, .underbar { stroke: var(--ink); fill: none; }
-.stem { stroke-width: 1.3; }
-.bar, .ledger, .slur, .underbar { stroke-width: 1.1; }
-.lyric { font: 22px Georgia, "Times New Roman", serif; text-anchor: middle; fill: var(--ink); cursor: pointer; }
-.hyphen { font: 17px Georgia, serif; fill: var(--ink); text-anchor: middle; }
-.number { font: 550 27px -apple-system, BlinkMacSystemFont, sans-serif; text-anchor: middle; fill: var(--ink); }
-.mark { fill: #855025; font: 650 11px -apple-system, sans-serif; text-anchor: middle; }
-.ictus { stroke: #855025; stroke-width: 1.2; }
-.phrase-label { font: 10px -apple-system, sans-serif; fill: var(--muted); }
-.note-hit { cursor: pointer; outline: none; }
-.hit-circle { fill: transparent; stroke: transparent; }
-.halo { fill: var(--green); fill-opacity: 0; stroke: var(--green); stroke-opacity: 0; stroke-width: 1.5; pointer-events: none; }
-.note-hit.is-active .halo { fill-opacity: .16; stroke-opacity: 1; }
-.note-hit:focus-visible .hit-circle { stroke: var(--green); stroke-width: 2; }
-.lyric.is-active { fill: var(--green); font-weight: bold; }
-#next-preview { --ink: var(--preview-ink); flex-shrink: 0; background: var(--preview); border: 1px solid #cadced; border-left: 5px solid #668bb0; border-radius: 9px; overflow: hidden; pointer-events: none; }
-#next-preview .chant-line { stroke: var(--ink); stroke-width: .96; }
-.staff-line { stroke: #8097ac; }
-#next-preview .lyric { cursor: default; }
-#next-caption { height: 30px; display: flex; align-items: center; padding: 0 12px; font-size: 15px; font-weight: 650; color: var(--preview-ink); }
-.page-nav { position: fixed; z-index: 5; bottom: max(9px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: grid; grid-template-columns: minmax(100px, 180px) 1fr minmax(100px, 180px); align-items: center; gap: 16px; pointer-events: none; }
-.page-nav button { min-height: 58px; font-size: 20px; font-weight: 650; color: #244d38; background: rgb(222 235 224 / 83%); border-color: #bdcfbf; box-shadow: 0 2px 12px #24452b14; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: auto; }
-.page-position { text-align: center; color: var(--muted); font-size: 15px; line-height: 1.35; }
-.page-position strong { display: block; font-size: 17px; color: var(--ink); }
-.page-position b { font-weight: 500; margin-right: 10px; }
-.page-position i { font: italic 18px Georgia, serif; }
-.error { flex-shrink: 0; padding: 8px; background: #fff0e7; color: #87371f; }
-dialog { width: min(470px, calc(100vw - 24px)); max-height: calc(100dvh - 28px); margin: 14px 14px 14px auto; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 0 18px 70px #142c2440; overflow-y: auto; overscroll-behavior: contain; }
-dialog::backdrop { background: #14241b55; }
-.menu-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.menu-heading h2 { font-size: 21px; margin: 0; }
-.menu-heading button { color: var(--green); }
-.setting { margin: 16px 0; }
-.setting-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.setting-label > span:last-child { color: var(--green); }
-#tempo { width: 76px; padding: 7px; border: 1px solid var(--line); border-radius: 6px; background: transparent; }
-.pitch-controls { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-.pitch-controls button { min-width: 44px; padding: 6px 11px; white-space: nowrap; }
-#hold-label { min-width: 4em; text-align: right; color: var(--green); font-variant-numeric: tabular-nums; }
-.range-info { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; padding: 15px 0; border-block: 1px solid var(--line); }
-.range-info strong { color: var(--green); margin-right: 8px; }
-.range-info button { min-height: 44px; padding: 6px 10px; background: #e7eee5; }
-.range-info small { color: var(--muted); font-size: 14px; }
-.checks { display: flex; gap: 24px; padding: 15px 0 0; }
-.checks label { display: flex; gap: 7px; align-items: center; min-height: 44px; }
-.guide { color: var(--muted); font-size: 15px; margin-top: 18px; }
-.guide summary { min-height: 44px; cursor: pointer; }
-.guide p { margin: 0 0 12px; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+[hidden]{display:none !important}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,select{min-height:46px;border:1px solid var(--edge);border-radius:3px;background:var(--paper)}
+button,a{cursor:pointer;touch-action:manipulation}
+button{padding:8px 14px}
+button:disabled{opacity:.43;cursor:default}
+select{padding:8px 29px 8px 12px;appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23685747' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+input{accent-color:var(--red)}
+input[type=range]{width:100%;min-width:0;height:36px;margin:0}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+:focus-visible,.lookup:focus-within{outline:2px solid var(--red);outline-offset:2px}
+@media (hover:hover){
+  button:where(:hover:not(:disabled)),#books a:hover,.song-link:hover{background-color:var(--wash)}
+  .song-link:hover strong,.back-library:hover{color:var(--red)}
+}
+.primary,button[aria-pressed=true]{color:var(--paper);background-color:var(--red);border-color:var(--red)}
+.back-library{display:flex;align-items:center;white-space:nowrap;min-height:44px;font-weight:650;color:var(--red)}
+#practice-top,.toolbar,#controls,.page-nav{
+  background:var(--vellum);
+  border-bottom:1px solid var(--edge);
+}
+dialog{
+  width:min(470px,100vw - 24px);max-height:calc(100dvh - 28px);margin:14px 14px 14px auto;
+  padding:0 20px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:4px;
+  box-shadow:0 8px 30px #39261730;overflow-y:auto;overscroll-behavior:contain;
+}
+dialog::backdrop{background:#2c221955}
+.menu-heading{display:flex;align-items:center;justify-content:space-between;background:var(--paper);padding-block:12px;border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:1}
+.menu-heading h2{margin:0;font:700 23px/1.35 var(--serif)}
+.error,#mass-error{color:var(--red);text-align:center;padding:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.pickers { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1.12fr); gap: 8px; }
-.picker { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
-.picker span { font-size: 12px; font-weight: 650; color: var(--muted); padding-left: 2px; }
-.picker select { width: 100%; min-height: 43px; text-overflow: ellipsis; }
-#song { font: 600 18px Georgia, "Times New Roman", serif; color: var(--green); }
-.actions { display: flex; align-items: center; gap: 9px; }
-.sheet { overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain; }
-#score { margin-top: auto; }
-#next-preview { margin-bottom: auto; }
-#score:last-of-type:has(+ #next-preview[hidden]) { margin-bottom: auto; }
-@media (max-width: 940px) {
-  .toolbar { flex-direction: column; align-items: stretch; gap: 7px; }
-  .actions { justify-content: space-between; }
-  .tabs { flex: 1; max-width: 420px; }
-  .tabs button { flex: 1; }
+/* 曲库 */
+#library{min-height:100vh;min-height:100dvh;background:var(--vellum);padding:max(3.6vh,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))}
+.library-wrap{max-width:780px;margin:auto}
+.masthead{text-align:center}
+.masthead > svg{display:block;margin:auto;color:var(--gold)}
+.masthead h1{margin:8px 0 26px;font:bold clamp(36px,5vw,50px)/1.3 var(--serif);letter-spacing:.12em;text-indent:.12em}
+.lookup{display:flex;align-items:center;gap:12px;margin:auto;width:min(100%,560px);padding:0 16px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);color:var(--muted)}
+.lookup svg{width:21px}
+.lookup input{background:none;color:var(--ink);border:0;padding:0;min-width:0;flex:1;height:50px;font-size:18px;outline:none}
+.lookup input::placeholder{color:var(--muted);opacity:1}
+#books{display:grid;grid-template-columns:1fr 1fr;margin:26px 0 32px;border-bottom:1px solid var(--edge)}
+#books a{display:flex;justify-content:center;align-items:center;gap:16px;min-height:92px;font:bold 26px/1.4 var(--serif);color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+#books svg{width:44px}
+#books small{display:block;font:16px/1.45 -apple-system,sans-serif;margin-top:3px}
+#books a[aria-current]{color:var(--red);border-color:var(--red)}
+.book-caption,.song-link{display:flex;align-items:center;color:var(--muted);font-size:17px}
+.book-caption{justify-content:space-between;border-bottom:3px double var(--edge);padding:0 6px 12px}
+.book-caption strong{font:bold 22px/1.4 var(--serif);color:var(--ink);letter-spacing:.04em}
+.song-link{min-height:clamp(62px,8.5vh,78px);gap:18px;padding:8px 12px 8px 5px;border-bottom:1px solid var(--line)}
+.song-link em{width:1.6em;text-align:center;font:19px Georgia,serif;color:var(--red);font-variant-numeric:lining-nums}
+.song-link strong{font:bold 23px/1.35 var(--serif);flex:1;color:var(--ink)}
+.song-link::after{content:"";width:9px;height:9px;border:solid var(--red);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.hint{text-wrap:balance;text-align:center;color:var(--muted);font-size:16px;margin:26px 0 0}
+@media (max-width:640px){
+  .masthead h1{margin:5px 0 21px}
+  .lookup input{font-size:17px;height:46px}
+  #books{margin:17px 0 25px}
+  #books a{gap:9px;min-height:84px;font-size:22px}
+  #books svg{width:35px}
+  #books small{font-size:15px}
+  .book-caption{font-size:15px;padding:0 1px 9px}
+  .book-caption strong{font-size:19px}
+  .song-link{gap:10px;padding:8px 6px 8px 0;min-height:clamp(58px,8.5vh,72px);font-size:15px}
+  .song-link em{font-size:17px}
+  .song-link strong{font-size:21px}
+  .hint{font-size:15px;margin-top:20px}
 }
-@media (max-width: 560px) {
-  .toolbar { padding: 6px 0; }
-  .actions, .transport { gap: 4px; }
-  .actions button { min-height: 42px; padding: 6px 8px; font-size: 14px; }
-  .tabs { gap: 0; padding: 2px; }
-  .tabs button { min-height: 38px; padding-inline: 5px; }
-  #settings-open { padding-inline: 7px; }
-  .primary { min-width: 60px; gap: 4px; }
-  #song { font-size: 16px; }
-  #verse { font-size: 15px; }
-  .page-nav { gap: 6px; grid-template-columns: 72px 1fr 72px; }
-  .page-nav button { font-size: 16px; min-height: 48px; padding-inline: 5px; }
-  .page-position strong { font-size: 15px; }
-  .app { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
-  #next-caption { font-size: 13px; }
+@media (max-width:370px){
+  #books svg{width:28px}
+  #books a{font-size:20px}
+  #books small,.song-link,.hint{font-size:14px}
+  .song-link{gap:7px}
+  .song-link strong{font-size:19px}
 }
-.sheet[data-engraving="book"] { width: min(100%, 1024px); align-self: center; }
-.book-column { margin-inline: auto; }
-#repeat-preview { pointer-events: auto; }
-#repeat-summary { cursor: pointer; padding: 12px 14px; font-size: 14px; color: var(--preview-ink); }
-#repeat-summary span { float: right; font: 13px/1.6 -apple-system, sans-serif; }
-#repeat-summary span::after { content: '查看谱面'; }
-#repeat-preview[open] #repeat-summary span::after { content: '收起'; }
-.score-heading { display: flex; align-items: baseline; gap: 13px; margin: 7px 0 18px 2.3%; }
-.score-heading .rubric { font-size: 13px; font-weight: 600; color: #904638; }
-.score-heading .incipit { font: 400 clamp(24px, 3vw, 32px)/1.1 Georgia, "Times New Roman", serif; color: #263a30; }
-.sheet[data-engraving="book"] #next-preview { background: #f2f5f3; border-color: #d9e2db; border-left: 3px solid #879f93; border-radius: 5px; --preview-ink: #50665c; }
-.sheet[data-engraving="book"] #next-caption { font-size: 13px; font-weight: 500; height: 28px; }
-@media (max-width: 560px) {
-  .score-heading { margin: 7px 0 15px 4%; gap: 10px; }
-  .score-heading .rubric { font-size: 12px; }
+@media (max-height:700px){
+  #library{padding-block:14px}
+  .masthead > svg{height:32px}
+  .masthead h1{font-size:32px;margin:3px auto 15px}
+  #books{margin:10px 0 15px}
+  #books a{min-height:72px}
 }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-:root{--wine:#9b302d;--pine:#225542;--gold:#b48841;--parchment:#fbf6e9}
-#library{min-height:100vh;min-height:100dvh;background-color:#f9f3e5;background-image:radial-gradient(ellipse at 50% 25%,#fffdf6cc,transparent 68%),radial-gradient(#dcc9986b 1px,transparent 1.6px),radial-gradient(#a7b89e55 1px,transparent 1.7px);background-size:auto,93px 99px,137px 123px;background-position:0 0,18px 12px,65px 50px;padding:clamp(18px,3vh,42px) 18px 24px}
-.library-wrap{max-width:850px;margin:auto}
-.masthead{text-align:center;color:var(--gold)}
-.masthead h1{font:750 clamp(34px,5.8vw,50px)/1.3 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:.12em;text-indent:.12em;color:var(--wine);margin:2px 0 24px}
-.lookup{display:flex;align-items:center;gap:13px;border:1.5px solid #c49a53;background:#fffdf7;border-radius:36px;margin:auto;width:min(100%,595px);padding:0 20px;color:var(--wine);box-shadow:0 2px 5px #a5792c0a}
-.lookup input{background:transparent;color:#222e23;min-width:0;flex:1;border:0;outline:none;min-height:56px;font-size:19px}
-.lookup:focus-within{outline:3px solid #bf923c66}
-#library a,.back-library{text-decoration:none;touch-action:manipulation}
-#library a:focus-visible,.back-library:focus-visible{outline:3px solid #3e745b;outline-offset:3px}
-#books{margin:24px auto 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#books a{background:linear-gradient(#fffcf4,#f9f0da);border:1.5px solid #d4b573;min-height:112px;color:var(--pine);display:flex;justify-content:center;align-items:center;gap:19px;border-radius:22px;box-shadow:0 3px 7px #74531b10;font-size:28px;font-weight:700}
-#books svg{width:54px;color:#a57833}
-#books small{display:block;font-size:16px;font-weight:500;margin-top:3px}
-#books a[aria-current]{background:linear-gradient(165deg,#ae3833,#842224);color:#fffbed;box-shadow:inset 0 0 0 4px #922824,inset 0 0 0 5px #f3cd7955,0 4px 12px #72272522;border-color:#b88137}
-#books a[aria-current] :is(svg,small){color:#ffe4a5}
-.book-caption,.song-link{display:flex;align-items:center}
-.book-caption{padding:0 10px 12px;justify-content:space-between;color:var(--pine);font-size:17px}
-.book-caption strong{font-size:21px}
-.song-link{margin-bottom:10px;padding:13px 23px;min-height:68px;gap:18px;border:1px solid #d9bf86;border-radius:38px;box-shadow:0 2px 2px #75592124;background:linear-gradient(#fffefa,#fcf5e3);color:var(--wine);font-size:22px}
-.song-link strong{flex:1;min-width:0}
-.song-link em{font:normal 21px Georgia,serif;color:#93662c}
-.song-link span{font-size:17px;color:var(--pine)}
-.song-link::after{content:"";width:10px;height:10px;border:solid var(--pine);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
-#library a:hover{border-color:#af8139;box-shadow:0 4px 11px #62492322}
-.hint{text-align:center;color:#695a43;font-size:16px;margin:25px 0 6px}
-.back-library{display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:18px;color:var(--pine);font-weight:650;min-height:44px}
-#gregorian .pickers{grid-template-columns:auto minmax(0,.93fr) minmax(0,1.12fr);align-items:end}
-#mass{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#fbf8ef;font-size:18px}
-#practice-top,#controls{background:#fffdf7;flex:none;padding:10px max(16px,calc((100% - 1060px)/2));border-bottom:1px solid #dcd5c0}
-#practice-top{padding-top:max(10px,env(safe-area-inset-top))}
-.practice-row,.controller,#mix-strip{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.practice-row+.practice-row{margin-top:8px}
-#mass :is(button,select){padding-block:5px;min-height:46px;white-space:nowrap}
-.practice-row select{min-width:0;flex:1;text-overflow:ellipsis}
-#mass-song{font-weight:700;color:var(--wine);font-size:1.17em}
+
+/* 额我略圣咏 */
+.app{height:100vh;height:100dvh;min-height:360px;display:flex;flex-direction:column;padding:env(safe-area-inset-top) max(10px,env(safe-area-inset-right)) calc(78px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
+.transport{display:flex;gap:6px;white-space:nowrap;}
+.primary{display:flex;align-items:center;justify-content:center;gap:7px;min-width:84px;}
+#play-icon{font-size:13px;}
+#verse{min-width:0;width:100%;font-size:17px;}
+.tabs{display:flex;gap:0;}
+.tabs button{min-height:44px;padding:7px 13px;white-space:nowrap;border-radius:0}
+.tabs button+button{border-left:0}
+.tabs button:first-child{border-radius:3px 0 0 3px}
+.tabs button:last-child{border-radius:0 3px 3px 0}
+#settings-open{padding:8px 12px;white-space:nowrap}
+.sheet{flex:1;min-height:0;padding:8px 0 0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;gap:8px;}
+#score{flex-shrink:0;width:100%;}
+.score-row{width:100%;}
+.score-row svg{display:block;width:100%;height:auto;overflow:visible;}
+.chant-line{stroke:#ad4540;stroke-width:.96}
+.staff-line{stroke:#80766b;stroke-width:.9;}
+.music{fill:var(--ink);fill-rule:nonzero;pointer-events:none;}
+.beam{fill:var(--ink);}
+.stem,.bar,.ledger,.slur,.underbar{stroke:var(--ink);fill:none;}
+.stem{stroke-width:1.3;}
+.bar,.ledger,.slur,.underbar{stroke-width:1.1;}
+.lyric{font:22px Georgia,"Times New Roman",serif;text-anchor:middle;fill:var(--ink);cursor:pointer;}
+.hyphen{font:17px Georgia,serif;fill:var(--ink);text-anchor:middle;}
+.number{font:550 27px -apple-system,BlinkMacSystemFont,sans-serif;text-anchor:middle;fill:var(--ink);}
+.mark{fill:var(--red);font:650 11px -apple-system,sans-serif;text-anchor:middle;}
+.ictus{stroke:var(--red);stroke-width:1.2;}
+.phrase-label{font:10px -apple-system,sans-serif;fill:var(--muted);}
+.note-hit{cursor:pointer;outline:none;}
+.hit-circle{fill:transparent;stroke:transparent;}
+.halo{fill:var(--red);fill-opacity:0;stroke:var(--red);stroke-opacity:0;stroke-width:1.5;pointer-events:none;}
+.note-hit.is-active .halo{fill-opacity:.16;stroke-opacity:1;}
+.note-hit:focus-visible .hit-circle{stroke:var(--red);stroke-width:2;}
+.lyric.is-active{fill:var(--red);font-weight:bold;}
+#next-preview{--ink:var(--muted);flex-shrink:0;background:var(--vellum);border:1px solid var(--line);border-left:3px solid var(--red);overflow:hidden;pointer-events:none}
+#next-preview .lyric{cursor:default;}
+#next-caption{height:30px;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:650;color:var(--muted);}
+.page-nav{position:fixed;inset:auto 0 0;display:grid;align-items:center;grid-template-columns:minmax(100px,180px) 1fr minmax(100px,180px);gap:16px;border-top:1px solid var(--edge);border-bottom:0;padding:8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.page-nav button{min-height:56px;font-size:20px;font-weight:600;color:var(--red)}
+.page-position{text-align:center;color:var(--muted);font-size:15px;line-height:1.35;}
+.page-position strong{display:block;font-size:17px;color:var(--ink);}
+.page-position b{font-weight:500;margin-right:10px;}
+.page-position i{font:italic 18px Georgia,serif;}
+.setting{margin:16px 0;}
+.setting-label{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.setting-label > span:last-child{color:var(--red);}
+#tempo{width:76px;padding:7px;border:1px solid var(--line);border-radius:3px;background:transparent;}
+.pitch-controls{display:flex;gap:8px;align-items:center;margin-top:8px;}
+.pitch-controls button{min-width:44px;padding:6px 11px;white-space:nowrap;}
+#hold-label{min-width:4em;text-align:right;color:var(--red);font-variant-numeric:tabular-nums;}
+.range-info{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:15px 0;border-block:1px solid var(--line);}
+.range-info strong{color:var(--red);margin-right:8px;}
+.range-info button{min-height:44px;padding:6px 10px;background:var(--wash);}
+.range-info small{color:var(--muted);font-size:14px;}
+.checks{display:flex;gap:24px;padding:15px 0 0;}
+.checks label{display:flex;gap:7px;align-items:center;min-height:44px;}
+.guide{color:var(--muted);font-size:15px;margin-top:18px;}
+.guide summary{min-height:44px;cursor:pointer;}
+.guide p{margin:0 0 12px;}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-inline:-10px;padding:8px 10px}
+.pickers{flex:1;min-width:0;display:grid;align-items:end;grid-template-columns:auto minmax(0,.93fr) minmax(0,1.12fr);gap:8px;}
+.picker{display:flex;flex-direction:column;min-width:0;gap:2px;}
+.picker span{font-size:12px;font-weight:650;color:var(--muted);padding-left:2px;}
+.picker select{width:100%;min-height:43px;text-overflow:ellipsis;}
+#song{font:600 18px Georgia,"Times New Roman",serif;color:var(--red);}
+.actions{display:flex;align-items:center;gap:9px;}
+#score{margin-top:auto;}
+#next-preview{margin-bottom:auto;}
+#score:last-of-type:has(+ #next-preview[hidden]){margin-bottom:auto;}
+@media (max-width:940px){
+  .toolbar{flex-direction:column;align-items:stretch;gap:7px;}
+  .actions{justify-content:space-between;}
+  .tabs{flex:1;max-width:420px;}
+  .tabs button{flex:1;}
+}
+@media (max-width:560px){
+  .toolbar{padding-block:6px}
+  .actions,.transport{gap:4px;}
+  .actions button{min-height:42px;padding:6px 8px;font-size:14px;}
+  .tabs button{min-height:42px;padding-inline:5px;}
+  #settings-open{padding-inline:7px;}
+  .primary{min-width:57px;gap:4px;}
+  #song{font-size:16px;}
+  #verse{font-size:15px;}
+  .page-nav{gap:6px;grid-template-columns:72px 1fr 72px;}
+  .page-nav button{font-size:16px;min-height:48px;padding-inline:5px;}
+  .page-position strong{font-size:15px;}
+  .app{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+  #next-caption{font-size:13px;}
+}
+.sheet[data-engraving="book"]{width:min(100%,1024px);align-self:center;}
+.book-column{margin-inline:auto;}
+#repeat-preview{pointer-events:auto;}
+#repeat-summary{cursor:pointer;padding:12px 14px;font-size:14px;color:var(--muted);}
+#repeat-summary span{float:right;font:13px/1.6 -apple-system,sans-serif;}
+#repeat-summary span::after{content:'查看谱面';}
+#repeat-preview[open] #repeat-summary span::after{content:'收起';}
+.score-heading{display:flex;align-items:baseline;gap:13px;margin:7px 0 18px 2.3%;}
+.score-heading .rubric{font-size:13px;font-weight:600;color:var(--red);}
+.score-heading .incipit{font:400 clamp(24px,3vw,32px)/1.1 Georgia,"Times New Roman",serif;color:var(--ink);}
+.sheet[data-engraving="book"] #next-caption{font-size:13px;font-weight:500;height:28px;}
+@media (max-width:560px){
+  .score-heading{margin:7px 0 15px 4%;gap:10px;}
+  .score-heading .rubric{font-size:12px;}
+}
+@media (max-width:345px){
+  .actions button,#settings-open{padding-inline:4px}
+  .tabs button{padding-inline:3px}
+  .actions,.transport{gap:3px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;}}
+#settings-close{background:var(--red);color:var(--paper);border-color:var(--red)}
+
+/* 上方选歌与播放，下方翻段，乐谱独立滚动。 */
+#mass{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#practice-top,#controls{
+  flex:none;display:flex;align-items:center;gap:10px;
+  padding:6px max(10px,env(safe-area-inset-right),(100% - 1060px)/2) 6px max(10px,env(safe-area-inset-left),(100% - 1060px)/2);
+}
+#practice-top{padding-top:max(6px,env(safe-area-inset-top))}
+.practice-row,#mix-strip{display:flex;align-items:center;gap:7px;min-width:0}
+.practice-row:first-child,#mix-strip{flex:1}
+#mass :is(button,select,a){min-height:42px;white-space:nowrap}
+#mass :is(button,select){padding-block:4px}
+.practice-row select{flex:1;min-width:0;text-overflow:ellipsis}
+#mass #mass-song{flex:.55;font:bold 18px var(--serif)}
 .notation{display:flex}
-.notation button{border-radius:9px 0 0 9px}
-.notation button+button{border-radius:0 9px 9px 0;border-left:0}
-#mass [aria-pressed=true],#mass-play,#mix-open,#select-all{background:var(--pine);border-color:var(--pine);color:white}
-#mass #mass-play{background:var(--wine);border-color:var(--wine);font-weight:650;font-size:20px;min-width:142px;flex:1}
-#section-next,#section-prev{font:28px/1 Georgia;min-width:45px;color:var(--pine)}
-#paper{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;outline-offset:-2px;background:var(--paper)}
-.score-book{max-width:1100px;margin:0 auto;padding:8px 16px 36px}
-#song-detail{display:flex;align-items:center;justify-content:center;gap:20px;color:#655839;flex-wrap:wrap;font-size:16px;padding:6px 0}
-#song-detail b{font:700 25px "Songti SC",serif;color:var(--wine)}
-.passage h2{display:flex;align-items:center;justify-content:space-between;font-size:19px;line-height:1.35;color:var(--pine);border-bottom:1px solid #d8cfb7;padding:8px 10px;margin:8px 0 4px}
-.passage h2 small{font-size:15px;color:#79684c;white-space:nowrap;font-weight:400}
-.passage.current h2{background:#f7efd8;border-left:4px solid #bd8a35;color:#832826}
+.notation button{border-radius:3px 0 0 3px}
+.notation button+button{border-radius:0 3px 3px 0;border-left:0}
+#mass-play,#select-all{background:var(--red);border-color:var(--red);color:var(--paper);font-weight:600}
+#mass-play{min-width:86px}
+#mix-open,#section-next,#section-prev{color:var(--red);font-weight:600}
+#controls{border-top:1px solid var(--edge);border-bottom:0;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#mix-strip{font-size:14px;color:var(--muted)}
+#mass #selected-parts{background:transparent;border:0;min-height:28px;min-width:0;max-width:40%;text-overflow:ellipsis;overflow:hidden;color:var(--red);padding:2px 0;text-align:left}
+#measure-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+#mass-seek{flex:1;height:26px}
+#mass-error{position:absolute;bottom:100%;background:var(--paper)}
+#controls{position:relative}
+#paper{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;outline-offset:-2px}
+.score-book{max-width:1100px;margin:auto;padding:5px 14px 30px}
+#song-detail{display:flex;align-items:center;justify-content:center;gap:4px 17px;color:var(--muted);flex-wrap:wrap;font-size:15px;padding:3px 0}
+#song-detail b{font:700 21px var(--serif);color:var(--ink)}
+.passage h2{display:flex;align-items:center;justify-content:space-between;gap:4px;font:700 17px/1.35 var(--serif);border-bottom:1px solid var(--line);padding:5px 8px;margin:6px 0 2px}
+.passage h2 small{font:14px -apple-system,sans-serif;color:var(--muted);white-space:nowrap}
+.passage.current h2{background:var(--wash);border-left:3px solid var(--red);color:var(--red)}
 .system{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
-.system+.system{border-top:1px dotted #e6dfcb}
+.system+.system{border-top:1px dotted var(--line)}
 .system text{fill:currentColor;text-anchor:middle}
 .system .music{fill:currentColor}
-.system .lane{color:#192521}
-.system .lane.muted{color:#a3a5a3}
-.lane .part-label{fill:#24604a;font-weight:700}
+.system .lane{color:var(--ink)}
+.system .lane.muted{color:#a29e97}
+.lane .part-label{fill:var(--red);font-weight:700}
 .lane.muted .part-label{fill:currentColor}
 .system .bar-bg{fill:transparent}
-.system .bar-bg.playing{fill:#fdf1d5}
+.system .bar-bg.playing{fill:#f6edd7}
 .system .tone{cursor:pointer;outline:none}
 .tone .spot{fill:transparent}
-.lane:not(.muted) .tone.active{color:#9e201d}
-.lane:not(.muted) .tone.active .spot{fill:#ffc34a;fill-opacity:.62}
-.tone:focus-visible .spot{stroke:#2e7356;stroke-width:2}
-#controls{border-bottom:0;box-shadow:0 -3px 15px #30271608;padding-bottom:max(11px,env(safe-area-inset-bottom));padding-top:3px}
-#mix-strip{font-size:16px;color:var(--muted)}
-#mass #selected-parts{background:transparent;border:0;min-height:33px;min-width:0;text-overflow:ellipsis;overflow:hidden;color:var(--pine);padding:2px 0;font-weight:600;text-align:left}
-#measure-count{white-space:nowrap;font-variant-numeric:tabular-nums}
-#mass-seek{display:block;height:24px;margin:0 0 6px}
-.controller{justify-content:center;max-width:650px;margin:auto}
-.controller :is(button,select){min-width:95px}
-#mass-error{color:#972827;text-align:center}
+.lane:not(.muted) .tone.active{color:var(--red)}
+.lane:not(.muted) .tone.active .spot{fill:#efc76b;fill-opacity:.62}
+.tone:focus-visible .spot{stroke:var(--red);stroke-width:2}
 #mixer{font-size:18px}
 #mixer p{font-size:16px;color:var(--muted)}
 #mixer #select-all{width:100%}
 .mix-line,.mix-line label,.skip-check,.mix-options label{display:flex;align-items:center;gap:10px}
 .mix-line,.mix-options label{border-bottom:1px solid var(--line);justify-content:space-between;min-height:59px}
 .mix-line label{flex:1;min-height:56px}
-#mixer input[type=checkbox]{width:24px;height:24px;flex-shrink:0}
-.mix-line button{min-height:43px;color:var(--pine);padding:5px 16px}
-.mix-line button[aria-pressed=true]{color:white;background:var(--pine)}
+#mixer input[type=checkbox]{width:24px;height:24px}
+.mix-line button{min-height:43px;color:var(--red);padding:5px 16px}
+.mix-line button[aria-pressed=true]{color:var(--paper);background:var(--red)}
 .skip-check{padding:10px 0}
 #mass-volume{width:60%}
-@media(max-width:640px){
-  #library{padding:20px 13px}
-  .masthead h1{margin:0 0 18px}
-  .lookup input{min-height:48px;font-size:17px}
-  #books{gap:10px;margin:21px 0}
-  #books a{gap:8px;min-height:98px;font-size:21px;border-radius:16px}
-  #books svg{width:34px}
-  #books small{font-size:14px}
-  .book-caption{font-size:15px;padding-inline:6px}
-  .book-caption strong{font-size:18px}
-  .song-link{font-size:20px;min-height:64px;padding:12px 16px;gap:10px}
-  .song-link em{font-size:18px}
-  .song-link span{font-size:15px}
-  .hint{font-size:15px}
-  #mass{font-size:16px}
-  .practice-row,.controller{gap:5px}
-  .practice-row+.practice-row{margin-top:5px}
-  #practice-top,#controls{padding:6px 8px}
-  #controls{padding-bottom:max(7px,env(safe-area-inset-bottom))}
-  #mass button{padding-inline:8px}
-  #mass :is(button,select){min-height:44px}
-  #mass select{padding-inline:8px 24px;background-position:right 6px center}
-  #mass-song{font-size:17px}
-  #mass .back-library{font-size:16px}
-  #mass #mass-play{min-width:92px;font-size:18px}
-  .controller :is(button,select){min-width:56px}
-  .score-book{padding:3px 6px 30px}
-  .passage h2{font-size:17px;margin:5px 0 2px}
-  #song-detail{gap:4px 10px;font-size:14px}
-  #song-detail b{font-size:21px}
-  #mix-strip{font-size:14px}
-  #mass-seek{margin-bottom:3px}
-}
-@media(max-width:380px){
-  #mix-open span{display:none}
-  #mass button{padding-inline:6px}
-  #mass-song{font-size:16px}
-  #books svg{display:none}
-  .practice-row{gap:3px}
-  .notation button{font-size:15px}
-  .song-link span{font-size:14px}
-  .song-link{font-size:18px}
-}
-@media(max-height:500px) and (min-width:700px){
-  #practice-top,#controls{display:flex;gap:10px;padding-block:4px;align-items:center}
-  #practice-top{font-size:15px}
-  #mass button{padding-inline:7px}
-  .practice-row{gap:4px;flex:1}
-  .practice-row+.practice-row{margin-top:0;flex:.86}
-  #mass-seek{margin:0;flex:1}
-  #mix-strip{max-width:30%}
-  .controller{gap:4px}
-  .controller :is(button,select){min-width:58px}
-  #mass #mass-play{min-width:94px}
-}
-#mixer .primary{color:white}
-#mixer .menu-heading{position:sticky;top:-18px;background:var(--paper);padding-block:10px;z-index:1}
-#controls{border-top:1px solid #dcd5c0}
-#mass .notation button{white-space:nowrap}
-
 .system .lane>path,.system .bar-bg{pointer-events:none}
-
+.system .direction{fill:var(--red)}
+.system:not(.silent) .shared{fill:var(--ink)}
+.system:not(.silent) .active .shared{fill:var(--red);font-weight:700}
+@media (max-width:870px) and (min-height:501px),(max-width:710px){
+  #practice-top{display:grid;grid-template-columns:100%;gap:5px}
+  .practice-row{gap:5px}
+  .practice-row button{flex:1}
+  .notation{flex:2}
+  #controls{display:grid;grid-template-columns:1fr .98fr 1.2fr 1fr;gap:3px 6px;padding-top:0}
+  #mix-strip{grid-column:1/-1;grid-row:1;gap:9px}
+}
+@media (max-width:640px),(max-height:500px){
+  #mass{font-size:15px}
+  #practice-top,#controls{gap:4px;padding-inline:max(7px,env(safe-area-inset-left)) max(7px,env(safe-area-inset-right))}
+  #mass :is(button,select,a){min-height:38px}
+  #mass button{padding-inline:6px}
+  #mass select{padding-inline:6px 21px;background-position:right 5px center;background-size:12px}
+  #mass #mass-song{font-size:16px}
+  #mass-play{min-width:61px}
+  #mix-strip{font-size:13px}
+  #controls{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+  #practice-top{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px}
+  .score-book{padding:0 max(5px,env(safe-area-inset-right)) 24px max(5px,env(safe-area-inset-left))}
+  #song-detail{font-size:13px;column-gap:10px;padding:1px 0}
+  #song-detail b{display:none}
+  .passage h2{font-size:15px;padding:2px 5px;margin:2px 0 1px}
+  .passage h2 small{font-size:12px}
+}
+@media (max-width:385px),(max-height:500px){
+  #mix-open span{display:none}
+  #mass button{padding-inline:4px}
+  .practice-row{gap:3px}
+}
+@media (max-height:500px) and (min-width:711px){
+  #mass{font-size:14px}
+  #practice-top{gap:9px}
+  .practice-row{gap:5px}
+}
 </style>
 </head>
 <body>
@@ -336,16 +364,16 @@ dialog::backdrop { background: #14241b55; }
     <div class="practice-row">
       <a class="back-library" href="#mass">‹ 曲库</a>
       <select id="mass-song" aria-label="选择曲目"></select>
+      <select id="mass-section" aria-label="选择练唱段落"></select>
+    </div>
+    <div class="practice-row">
+      <button id="mass-play">▶ 播放</button>
+      <button id="song-start">从头</button>
+      <button id="section-start">段首</button>
       <div class="notation" role="group" aria-label="选择谱式">
         <button id="numeric" aria-pressed="true">简谱</button><button id="western" aria-pressed="false">五线谱</button>
       </div>
       <button id="mix-open" aria-haspopup="dialog" aria-controls="mixer">声部<span>设置</span></button>
-    </div>
-    <div class="practice-row">
-      <button id="section-prev" aria-label="上一段">‹</button>
-      <select id="mass-section" aria-label="选择练唱段落"></select>
-      <button id="section-next" aria-label="下一段">›</button>
-      <button id="repeat-section" aria-pressed="false">本段循环</button>
     </div>
   </header>
   <div id="paper" tabindex="0" aria-label="练唱乐谱">
@@ -355,17 +383,18 @@ dialog::backdrop { background: #14241b55; }
     </div>
   </div>
   <footer id="controls">
-    <div id="mix-strip"><button id="selected-parts"></button><span id="measure-count"></span></div>
-    <input type="range" min="0" max="1" step="1" value="0" aria-label="播放进度" id="mass-seek">
-    <div class="controller">
-      <button id="song-start">从头</button>
-      <button id="mass-play">▶ 播放</button>
-      <button id="section-start">段首</button>
-      <select id="pace" aria-label="播放速度">
+    <button id="section-prev">上一段</button>
+    <div id="mix-strip">
+      <button id="selected-parts"></button>
+      <input type="range" min="0" max="1" step="1" value="0" aria-label="播放进度" id="mass-seek">
+      <span id="measure-count"></span>
+    </div>
+    <select id="pace" aria-label="播放速度">
         <option value=".5">0.5 倍</option><option value=".65">0.65 倍</option><option value=".8">0.8 倍</option>
         <option value=".9">0.9 倍</option><option value="1" selected>1 倍</option><option value="1.1">1.1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option>
-      </select>
-    </div>
+    </select>
+    <button id="repeat-section" aria-pressed="false">本段循环</button>
+    <button id="section-next">下一段</button>
     <div id="mass-error" role="alert" hidden></div>
   </footer>
 </main>
@@ -378,7 +407,6 @@ dialog::backdrop { background: #14241b55; }
     <div id="part-list"></div>
     <label class="skip-check"><input id="skip-silence" type="checkbox" checked>跳过整小节的静音</label>
     <div class="mix-options">
-      <label>谱面大小<select id="zoom-score"><option value="1">标准</option><option value="1.2">大字</option><option value="1.45">特大字</option></select></label>
       <label>音色<select id="mass-sound"><option value="organ">管风琴</option><option value="quiet">柔和管风琴</option><option value="piano">钢琴</option><option value="sine">纯音</option></select></label>
       <label>音量<input id="mass-volume" type="range" min="0" max="100" value="45"></label>
       <label>随播放翻谱<input id="follow" type="checkbox" checked></label>
@@ -820,8 +848,7 @@ function curve(xs,ys,direction=1,gap=12) {
 function noteTarget(n,x,y,r=10) {
   const p=pitchFor(n), g=D.groups[n.group];
   const duration = n.mark.includes('H') ? `横线音 · ${n.playUnits / 2} 拍` : `${n.units} 个基本单位`;
-  return `<g class="note-hit" data-note="${n.id}" data-midi="${n.midi+S.shift}" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="${esc(g.text)}，${p.label}，第 ${n.id+1} 个音，从此播放"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%239b302d' width='32' height='32' rx='7'/%3E%3Cpath stroke='%23ffedae' stroke-width='3' d='M16 5v22M9 12h14'/%3E%3C/svg%3E">
-  <title>${esc(g.text)} · ${p.label} · ${duration}</title><circle class="halo" cx="${x}" cy="${y}" r="${r}"/><circle class="hit-circle" cx="${x}" cy="${y}" r="${r+3}"/></g>`;
+  return `<g class="note-hit" data-note="${n.id}" data-midi="${n.midi+S.shift}" data-x="${x}" data-y="${y}" tabindex="0" role="button" aria-label="${esc(g.text)}，${p.label}，第 ${n.id+1} 个音，从此播放"><title>${esc(g.text)} · ${p.label} · ${duration}</title><circle class="halo" cx="${x}" cy="${y}" r="${r}"/><circle class="hit-circle" cx="${x}" cy="${y}" r="${r+3}"/></g>`;
 }
 function accidental(note) { const p=pitchFor(note); return p.alter!==keyAlter(p.degree) ? (p.alter<0?0xE260:p.alter>0?0xE262:0xE261) : 0; }
 function spacing(g) {
@@ -1668,16 +1695,16 @@ function spacingFor(bar,staff) {
   const widths=new Map();
   for(const n of bar.notes){
     const wide=n.len===3||n.len===6;
-    const w=(staff?32:34)+(wide?6:0)+(n.acc?12:0)+(n.len>6&&staff?18:0);
+    const w=(n.word && n.word!=='_'?27:24)+(wide?5:0)+(n.acc?13:0)+(n.len>6&&staff?9:0);
     widths.set(n.at,Math.max(widths.get(n.at)||0,w));
-    if(!staff)for(let t=4;t<n.len&&n.len>=8;t+=4)widths.set(n.at+t,Math.max(widths.get(n.at+t)||0,23));
+    if(!staff)for(let t=4;t<n.len&&n.len>=8;t+=4)widths.set(n.at+t,Math.max(widths.get(n.at+t)||0,18));
   }
-  let width=7;
+  let width=5;
   const x={};
   for(const t of [...widths.keys()].sort((a,b)=>a-b)){
     const w=widths.get(t);x[t]=width+w/2;width+=w;
   }
-  return {bar,width:width+7,x};
+  return {bar,width:width+5,x};
 }
 function staffStart(x,y,key) {
   let out=path(0xE050,x,y-10);
@@ -1731,25 +1758,31 @@ function numberNote(n,x,y,pos,meter,nextShort){
   for(let t=4;t<n.len&&n.len>=8;t+=4)out+=stroke(pos[v+t]-7,y+1,pos[v+t]+7,y+1,2);
   return out;
 }
-function drawSystem(s,row,width,staff,prefix) {
-  const first=row[0].bar,showMeter=first.index===0||first.meter!==s.bars[first.index-1].meter||s.sections[first.section].first===first;
+function drawSystem(s,row,width,staff,prefix,showMeter) {
+  const first=row[0].bar;
   const pList=s.parts.filter(p=>row.some(r=>r.bar.voices[p]));
-  const rowH=staff?153:93, pad=row.some(r=>r.bar.mark)?26:2;
-  const height=rowH*pList.length+pad+5, left=prefix+(showMeter?30:0);
+  // 歌词与起音位置都相同才合排，错开进入的声部各自对字。
+  const lyrics=pList.map(p=>row.flatMap(r=>r.bar.voices[p]||[])
+    .filter(n=>n.word && n.word!=='_').map(n=>n.tick+n.word).join('/'));
+  const shared=lyrics.length>1 && lyrics[0] && lyrics.every(line=>line===lyrics[0]);
+  const pad=row.some(r=>r.bar.mark)?22:2;
+  const heights=lyrics.map((line,i)=>(staff?92:50)+(line&&(!shared||i===0)?29:0));
+  const height=heights.reduce((sum,h)=>sum+h,pad+4), left=prefix+(showMeter?27:0);
   let out='',cursor=left;
   const scale=(width-left-6)/row.reduce((v,b)=>v+b.width,0);
   for(const r of row){
     r.l=cursor;cursor+=r.width*scale;r.r=cursor;
     r.pos=Object.fromEntries(Object.entries(r.x).map(([k,v])=>[k,r.l+v*scale]));
-    out+=`<rect class="bar-bg" data-measure="${r.bar.index}" x="${r.l}" y="${pad}" rx="6" width="${r.r-r.l}" height="${height-pad}"/>`;
-    if(r.bar.mark)out+=txt(Math.min(width-55,r.l+32),20,r.bar.mark,16,'style="fill:#81572a"');
+    out+=`<rect class="bar-bg" data-measure="${r.bar.index}" x="${r.l}" y="${pad}" rx="2" width="${r.r-r.l}" height="${height-pad}"/>`;
+    if(r.bar.mark)out+=txt(Math.min(width-60,r.l+38),18,r.bar.mark,19,'class="direction"');
   }
+  let top=pad;
   pList.forEach((part,k)=>{
-    const top=k*rowH+pad,y=top+(staff?71:39),ly=top+rowH-9;
-    out+=`<g class="lane" data-part="${part}">`+txt(21,y+5,label[part],16,'class="part-label"');
+    const rowH=heights[k], y=top+(staff?46:30),ly=top+rowH-7;
+    out+=`<g class="lane" data-part="${part}">`+txt(23,y+6,label[part],20,'class="part-label"');
     if(staff){
-      for(let j=-2;j<=2;j++)out+=stroke(44,y+j*10,cursor,y+j*10,.93);
-      out+=staffStart(47,y+20,s.key);
+      for(let j=-2;j<=2;j++)out+=stroke(49,y+j*10,cursor,y+j*10,1.1);
+      out+=staffStart(51,y+20,s.key);
     }
     if(showMeter){
       const [a,b]=first.meter.split('/');
@@ -1775,13 +1808,16 @@ function drawSystem(s,row,width,staff,prefix) {
         alterations[n.step]=altered;
         const glyph=staff?staffNote(n,n.x,n.y,acc):numberNote(n,n.x,y,pos,bar.meter,next?.len<4);
         const word=n.word&&n.word!=='_'?n.word:'';
-        const markY=staff?top+17:y-26;
+        const markY=staff?top+12:y-24;
         const sym=n.flags.includes('!')?arc(n.x-9,n.x+9,markY,10)+dot(n.x,markY-2):n.flags.includes('>')?txt(n.x,markY+3,'>',17):n.flags.includes('o')?txt(n.x,markY+3,'∿',20):'';
         const caption=label[part]+'，第 '+(bar.index+1)+' 小节，'+word+(n.num?n.num:'休止');
-        out+=`<g class="tone" data-tick="${n.tick}" data-end="${n.end}" role="button" tabindex="0" aria-label="${caption}"><rect class="spot" x="${n.x-15}" y="${top+4}" width="30" height="${rowH-5}" rx="8"/>`+glyph+sym;
+        out+=`<g class="tone" data-tick="${n.tick}" data-end="${n.end}" role="button" tabindex="0" aria-label="${caption}"><rect class="spot" x="${n.x-15}" y="${top+4}" width="30" height="${rowH-5}" rx="3"/>`+glyph+sym;
         if(n.flags.includes('v'))out+=txt(n.x+13,markY+6,'∨',15);
-        if(word)out+=txt(n.x,ly,word[0],22,'font-weight="500"');
-        if(word.length>1)out+=txt(n.x+13,ly,word[1],13);
+        if(word&&(!shared||k===0)){
+          const attr=shared?'class="shared"':'';
+          out+=txt(n.x,ly,word[0],24,attr);
+          if(word.length>1)out+=txt(n.x+14,ly,word[1],13,attr);
+        }
         const right=next?(n.x+pos[next.at])/2:r;
         const hitLeft=idx?(n.x+ns[idx-1].x)/2:l;
         out+=`<rect x="${hitLeft}" width="${right-hitLeft}" y="${top}" height="${rowH}" fill="transparent"/></g>`;seq.push(n);
@@ -1789,7 +1825,7 @@ function drawSystem(s,row,width,staff,prefix) {
       if(staff)out+=staffStems(ns,bar.meter);
     }
     // 延音与一字多音的连线可跨小节、跨行。
-    const arcY=staff?top+22:y-23;
+    const arcY=staff?top+17:y-23;
     if(seq[0]?.tied)out+=arc(left,seq[0].x,arcY,5);
     for(let i=0;i<seq.length;i++){
       const n=seq[i];
@@ -1808,13 +1844,13 @@ function drawSystem(s,row,width,staff,prefix) {
       if(b>a)out+=arc(a,b,arcY,Math.min(10,(b-a)*.19));
     }
     out+='</g>';
+    top+=rowH;
   });
   return `<svg class="system" viewBox="0 0 ${width} ${height}" aria-label="第 ${first.index+1} 小节起">${out}</svg>`;
 }
-function drawScore(s,staff,zoom) {
-  const size=$('systems').clientWidth;
-  const target=size/zoom;
-  const prefix=staff?(s.key==='A'?112:103):46;
+function drawScore(s,staff,size) {
+  const target=size/clamp(.65+(size-310)/3700,.65,.76);
+  const prefix=staff?(s.key==='A'?116:106):51;
   let html='';
   for(const [i,a] of s.sections.entries()){
     const page=a.page+(a.bars.at(-1).page===a.page?'':'–'+a.bars.at(-1).page);
@@ -1822,12 +1858,14 @@ function drawScore(s,staff,zoom) {
     const list=s.bars.slice(a.first.index,a.first.index+a.bars.length).map(b=>spacingFor(b,staff));
     while(list.length){
       const row=[list.shift()], first=row[0].bar;
-      let w=prefix+36+row[0].width;
+      const showMeter=first.meter!==s.bars[first.index-1]?.meter;
+      const margin=prefix+(showMeter?27:0)+6;
+      let w=margin+row[0].width;
       while(list.length&&w+list[0].width<=target&&list[0].bar.meter===first.meter&&!list[0].bar.mark){
         w+=list[0].width;row.push(list.shift());
       }
       if(row.length>=3&&list.length===1&&list[0].bar.meter===first.meter&&!list[0].bar.mark)list.unshift(row.pop());
-      html+=drawSystem(s,row,Math.max(target,prefix+26+row[0].width*.89),staff,prefix);
+      html+=drawSystem(s,row,Math.max(target,margin+row[0].width*.95),staff,prefix,showMeter);
     }
     html+='</section>';
   }
@@ -1940,8 +1978,14 @@ async function startMusic() {
 const scores=readMass($('mass-source').textContent);
 const prefsKey='tianyin-practice-1';
 let pref={};
-try{pref=JSON.parse(localStorage.getItem(prefsKey))||{}}catch{}
-const options=['pace','zoom-score','mass-sound','mass-volume','follow','skip-silence'];
+try{
+  pref=JSON.parse(localStorage.getItem(prefsKey))||{};
+  if('zoom-score' in pref){
+    delete pref['zoom-score'];
+    localStorage.setItem(prefsKey,JSON.stringify(pref));
+  }
+}catch{}
+const options=['pace','mass-sound','mass-volume','follow','skip-silence'];
 let current=null,position=0,enabled=new Set(),staff=pref.staff===true,loop=false;
 for(const key of options){
   const el=$(key);
@@ -1959,13 +2003,14 @@ const sectionAt=t=>current.sections.find(s=>s.end>t)||current.sections.at(-1);
 const showProblem=message=>{$('mass-error').textContent=message;$('mass-error').hidden=false};
 const pressed=(el,on)=>el.setAttribute('aria-pressed',String(on));
 const paper=$('paper');
-let barElements=[],toneElements=[],prevBar=null,prevTick=-1;
+let barElements=[],toneElements=[],prevBar=null,prevTick=-1,lastWidth=0;
 function renderMass(){
   if(!current)return;
   pressed($('numeric'),!staff);pressed($('western'),staff);
-  drawScore(current,staff,+$('zoom-score').value);
+  lastWidth=$('systems').clientWidth;
+  drawScore(current,staff,lastWidth);
   barElements=[...$('systems').querySelectorAll('[data-measure]')];
-  toneElements=[...$('systems').querySelectorAll('.tone')];
+  toneElements=[];
   prevBar=null;prevTick=-1;showParts();syncView(true);
 }
 function syncView(jump=false){
@@ -1975,6 +2020,12 @@ function syncView(jump=false){
   const bar=current.bars.find(b=>b.start+b.len>position)||current.bars.at(-1);
   const rect=barElements[bar.index],sec=current.sections[bar.section];
   if(prevBar!==bar||jump){
+    // 高亮只检查正在演唱的这一行。
+    const system=rect.closest('svg');
+    if(!prevBar||barElements[prevBar.index].closest('svg')!==system){
+      for(const el of toneElements)el.classList.remove('active');
+      toneElements=system.querySelectorAll('.tone');
+    }
     if(prevBar)barElements[prevBar.index]?.classList.remove('playing');
     rect.classList.add('playing');prevBar=bar;
     $('mass-section').value=bar.section;
@@ -1984,10 +2035,13 @@ function syncView(jump=false){
     $('systems').querySelector('.current')?.classList.remove('current');
     rect.closest('.passage').classList.add('current');
     if(jump||($('follow').checked&&run)){
-      const system=rect.closest('svg'),bounds=system.getBoundingClientRect(),box=paper.getBoundingClientRect();
-      const heading=bar===sec.first?system.previousElementSibling?.offsetHeight||0:0;
+      const bounds=system.getBoundingClientRect(),box=paper.getBoundingClientRect();
       if(jump||bounds.top<box.top-3||bounds.bottom>box.bottom+3){
-        let offset=bounds.top-box.top-Math.min(heading+12,Math.max(0,box.height-bounds.height));
+        let offset=bounds.top-box.top;
+        if(bar===sec.first&&bounds.height<=box.height){
+          const heading=system.previousElementSibling.getBoundingClientRect();
+          offset-=Math.min(bounds.top-heading.top+2,box.height-bounds.height);
+        }
         if(bounds.height>box.height){
           const active=system.querySelector('.lane:not(.muted)')?.getBoundingClientRect();
           if(active)offset+=Math.max(0,active.top-bounds.top-10);
@@ -2015,6 +2069,9 @@ function refreshSound(){
 }
 function showParts(){
   $('systems').querySelectorAll('.lane').forEach(g=>g.classList.toggle('muted',!enabled.has(g.dataset.part)));
+  for(const row of $('systems').querySelectorAll('.system')){
+    row.classList.toggle('silent',!row.querySelector('.lane:not(.muted)'));
+  }
   $('part-list').querySelectorAll('input').forEach(el=>el.checked=enabled.has(el.value));
   $('part-list').querySelectorAll('button').forEach(el=>pressed(el,enabled.size===1&&enabled.has(el.dataset.solo)));
   const all=enabled.size===current.parts.length;
@@ -2073,7 +2130,6 @@ $('part-list').onchange=e=>{
 $('part-list').onclick=e=>{if(e.target.dataset.solo)selectParts([e.target.dataset.solo])};
 $('mass-sound').onchange=$('pace').onchange=$('skip-silence').onchange=refreshSound;
 $('mass-volume').oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value/100,context.currentTime,.018);remember()};
-$('zoom-score').onchange=()=>{renderMass();remember()};
 $('follow').onchange=()=>{syncView(true);remember()};
 let wasPlaying=false;
 $('mass-seek').oninput=e=>{if(run){wasPlaying=true;haltMusic()}position=+e.target.value;syncView(true)};
@@ -2088,11 +2144,8 @@ document.addEventListener('keydown',e=>{
   if(n&&e.key==='Enter'){e.preventDefault();go(+n.dataset.tick,true)}
   if(e.code==='Space'){e.preventDefault();togglePlay()}
 });
-let lastWidth=0;
-new ResizeObserver(([entry])=>{
-  if(entry.contentRect.width&&current&&lastWidth!==entry.contentRect.width){
-    lastWidth=entry.contentRect.width;renderMass();
-  }
+new ResizeObserver(()=>{
+  if(current&&lastWidth!==$('systems').clientWidth)renderMass();
 }).observe($('systems'));
 window.addEventListener('pagehide',()=>{if(current)haltMusic()});
 
